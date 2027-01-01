@@ -1,0 +1,8 @@
+Listening: Parakeet TDT 0.6B v2 by NVIDIA, licensed CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
+  Source: https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2
+  Used in a modified (compressed) form, with the parakeet.wgsl browser code by Hamza Qayyum, MIT: https://github.com/narcotic-sh/parakeet.wgsl
+Speaking: ZONOS3-Mini by Zyphra. Model: Apache 2.0. Code: MIT: https://github.com/Zyphra/ZONOS3-Mini
+Licence texts are in the parakeet and zonos folders.
+The parakeet code was changed in one way: it no longer keeps a copy of the model in the browser.
+Node.js (node folder, when present): MIT and other licences, see node\LICENSE. https://nodejs.org
+Pictures (image folder): AI-generated with Claude. No copyright is claimed in them.
