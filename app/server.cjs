@@ -2,7 +2,7 @@
 // Only this PC can reach it. No packages needed.
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), { Readable } = require('stream');
-const PORT = +process.env.ITHACA_PORT || 8794, APP = __dirname;
+const PORT = require('./port.cjs').port(), APP = __dirname;
 const IMAGES = path.join(APP, 'image'), KNOWLEDGE = path.join(APP, 'Knowledge'), SAVES = path.join(APP, 'saves', 'endings.json'), MEMORY = path.join(APP, 'saves', 'memory.json');
 const STORE = path.join(APP, 'models');
 const MAX_WAIT = 25 * 60;
@@ -151,5 +151,5 @@ http.createServer((req, res) => {
   if (/^\/image\/\w+\.png$/.test(p)) return sendFile(res, path.join(IMAGES, p.slice(7)));
   if (p.startsWith('/lib/') || /^\/\w+\.js$/.test(p)) return sendFile(res, path.join(APP, p));
   res.writeHead(404); res.end();
-}).on('error', e => { console.error(e.code === 'EADDRINUSE' ? 'Ithaca Calling is already running.' : e.message); process.exit(1); })
+}).on('error', e => { console.error(e.code === 'EADDRINUSE' ? `Port ${PORT} is already in use. Ithaca Calling may already be running. If another program is using it, put a different number in port.txt.` : e.message); process.exit(1); })
   .listen(PORT, '127.0.0.1', () => console.log(`Ithaca Calling: http://127.0.0.1:${PORT}/\nBook passages ready: ${passages.length}\nClose this window to stop.`));

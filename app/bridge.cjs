@@ -2,7 +2,7 @@
 // It passes turns between the local model and server.cjs. Only protocol messages may go to stdout.
 'use strict';
 const http = require('http'), readline = require('readline');
-const PORT = Number(process.env.ITHACA_PORT || 8794);
+const { port } = require('./port.cjs');     // read for every request, so a new number works without changing the MCP settings
 const calls = new Map();
 const out = m => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', ...m }) + '\n');
 
@@ -10,7 +10,7 @@ const out = m => process.stdout.write(JSON.stringify({ jsonrpc: '2.0', ...m }) +
 function post(url, body, onReq) {
   return new Promise((resolve, reject) => {
     const data = Buffer.from(JSON.stringify(body || {}));
-    const r = http.request({ host: '127.0.0.1', port: PORT, path: url, method: 'POST', agent: false,
+    const r = http.request({ host: '127.0.0.1', port: port(), path: url, method: 'POST', agent: false,
       headers: { 'Content-Type': 'application/json', 'Content-Length': data.length } }, res => {
       let t = ''; res.setEncoding('utf8');
       res.on('data', d => t += d);

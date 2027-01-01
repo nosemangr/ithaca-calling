@@ -39,7 +39,7 @@ There is nothing to install for the game itself. Node.js comes with it, in `app/
 
 ## Set up, once
 
-1. Download this repository (**Code**, then **Download ZIP**) and unzip it anywhere. The folder can have any name. Keep `Start Ithaca Calling.bat` and the `app` folder together.
+1. Download this repository (**Code**, then **Download ZIP**) and unzip it anywhere. The folder can have any name. Keep `Start Ithaca Calling.bat`, `port.txt` and the `app` folder together.
 2. Double-click `Start Ithaca Calling.bat`. A small server window opens, then the game opens in your browser. Keep the server window open while you play.
 
    Windows may show a security warning the first time, because the file was downloaded. If it says "Windows protected your PC", click **More info**, then **Run anyway**. The launcher is a short text file, so you can open it in Notepad first and read what it does.
@@ -76,7 +76,16 @@ If you move or rename the folder, do steps 4 to 6 again.
 | The model has no `wait_for_turn` tool | Check the MCP server settings. If you moved the folder, the paths have changed. |
 | The first download stops or fails | Refresh the page. Files that are complete are kept. |
 | "This browser has no WebGPU" | Use a recent version of Brave or Chrome. |
+| "Port 8794 is not available" | Another program is using it. Press Enter to accept the number the launcher suggests, or type your own. See [Changing the port](#changing-the-port). |
 | No camera picture | Turn the camera on and wait about 20 seconds while the game tries other ways to read it. If it still fails, the tile says why. |
+
+## Changing the port
+
+You normally don't need to. The game uses port 8794, and the launcher asks for another number only if a different program is already using that one.
+
+To change it yourself, close the server window, open `port.txt`, replace the number with another one from 1024 to 65535, save it, and start the game again. The game and the connection to Portable Computer both read this file, so there is nothing to change in your MCP settings. If the file is missing or the number can't be used, the game uses 8794.
+
+Your browser keeps your name separately for each port, so you may need to type it again. Finished calls and the voices are not affected.
 
 ## Credits
 
